@@ -50,7 +50,7 @@
 | [Преобразования](./hud.md#transform) | `pushMatrix`, `popMatrix`, `identity`, `translate`, `scale`, `rotate`, `rotateAxis`, `quaternion`, `matrix` |
 | [Мир](./world.md) | [`line`](./world.md#line)  [`ring`](./world.md#ring) |
 | [Графика и шрифты](./assets.md) | [`gradient`](./assets.md#gradient)  [`conic`](./assets.md#conic)  [`image`](./assets.md#image)  [`svg`](./assets.md#svg)  [`fontText`](./assets.md#fontText) |
-| [Анимации и частицы](./motion.md) | [`progress`](./motion.md#progress)  [`oscillate`](./motion.md#oscillate)  [`ease`](./motion.md#ease)  [`bezier`](./motion.md#bezier)  [`animate`](./motion.md#animate)  [`particles`](./motion.md#particles)  [`sparks`](./motion.md#sparks) |
+| [Анимации и частицы](./motion.md) | [`progress`](./motion.md#progress)  [`oscillate`](./motion.md#oscillate)  [`ease`](./motion.md#ease)  [`bezier`](./motion.md#bezier)  [`animate`](./motion.md#animate)  [`particles`](./motion.md#particles)  [`sparks`](./motion.md#sparks)  [`emit2D`, `emit3D`](./motion.md#emit) |
 | [Настройки ClickGUI](./config.md) | [`slider`](./config.md#slider)  [`toggle`](./config.md#toggle)  [`tint`](./config.md#tint)  [`mode`](./config.md#mode) |
 | [Цвет](./color.md) | [`rgb`](./color.md#rgb)  [`rgba`](./color.md#rgba)  [`alpha`](./color.md#alpha) |
 | [Математика](./math.md) | [`sin`](./math.md#sin)  [`cos`](./math.md#cos)  [`abs`](./math.md#abs)  [`sqrt`](./math.md#sqrt)  [`floor`](./math.md#floor)  [`ceil`](./math.md#ceil)  [`min`](./math.md#min)  [`max`](./math.md#max)  [`clamp`](./math.md#clamp)  [`lerp`](./math.md#lerp) |
