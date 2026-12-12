@@ -1,6 +1,6 @@
 # API скриптов
 
-В Destra 2.1.0 для Minecraft 1.21.11 и 26.3 доступны 2 обработчика, 8 значений кадра и 35 функций.
+В Destra 2.1.0 для Minecraft 1.21.11 и 26.3 доступны обработчики HUD и мира, данные своего игрока и функции для создания визуальных эффектов.
 
 ## Обработчики кадра {#events}
 
@@ -24,11 +24,26 @@
 | `accent` | Текущий цвет интерфейса клиента в формате ARGB. |
 | `pi` | Число π. Полный оборот равен `2 * pi` радиан. |
 
+## Свой игрок {#player}
+
+В Lua и Jumper поля `clientPlayer` доступны только для чтения. Например, `clientPlayer.x - clientPlayer.prevX` даёт смещение по X с предыдущего тика. Для имени используйте `text(20, 20, 10, accent, clientPlayer.name)`. Имя учитывает режим стримера.
+
+| Данные | Поля после `clientPlayer.` |
+| --- | --- |
+| Позиция | `x`, `y`, `z`, `prevX`, `prevY`, `prevZ` |
+| Скорость | `velocityX`, `velocityY`, `velocityZ`, `speed` (длина вектора), `bps` (блоки в секунду). Компоненты также доступны как `velocity.x`, `velocity.y`, `velocity.z`. |
+| Поворот и размер | `yaw`, `pitch`, `prevYaw`, `prevPitch`, `headYaw`, `bodyYaw`, `eyeHeight`, `width`, `height` |
+| Показатели | `health`, `maxHealth`, `absorption`, `armor`, `food`, `saturation`, `air`, `maxAir`, `hurtTime`, `age`, `fallDistance`, `experienceLevel`, `experienceProgress`, `attackCooldown`, `name` |
+| Условия | `onGround`, `sprinting`, `sneaking`, `swimming`, `inWater`, `underwater`, `flying`, `gliding`, `usingItem`, `onFire`, `invisible`, `alive`, `spectator`, `creative`, `riding` |
+
+Скрипт не получает объект Java или доступ к `serverPlayer`. Для сохранения данных между кадрами используйте [глобальные переменные](./code.md#memory).
+
 ## Все функции {#methods}
 
 | Раздел | Команды |
 | --- | --- |
-| [HUD](./hud.md) | [`rect`](./hud.md#rect)  [`border`](./hud.md#border)  [`circle`](./hud.md#circle)  [`text`](./hud.md#text) |
+| [HUD](./hud.md) | [`rect`](./hud.md#rect)  [`border`](./hud.md#border)  [`circle`](./hud.md#circle)  [`text`](./hud.md#text)  [`hudPart`, `measure`, `blurRect`, `glowBorder`](./hud.md#panels) |
+| [Преобразования](./hud.md#transform) | `pushMatrix`, `popMatrix`, `identity`, `translate`, `scale`, `rotate`, `rotateAxis`, `quaternion`, `matrix` |
 | [Мир](./world.md) | [`line`](./world.md#line)  [`ring`](./world.md#ring) |
 | [Графика и шрифты](./assets.md) | [`gradient`](./assets.md#gradient)  [`conic`](./assets.md#conic)  [`image`](./assets.md#image)  [`svg`](./assets.md#svg)  [`fontText`](./assets.md#fontText) |
 | [Анимации и частицы](./motion.md) | [`progress`](./motion.md#progress)  [`oscillate`](./motion.md#oscillate)  [`ease`](./motion.md#ease)  [`bezier`](./motion.md#bezier)  [`animate`](./motion.md#animate)  [`particles`](./motion.md#particles)  [`sparks`](./motion.md#sparks) |
