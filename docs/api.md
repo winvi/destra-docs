@@ -15,6 +15,7 @@
 
 | Имя | Значение |
 | --- | --- |
+| `deltaTime` | Время между кадрами в секундах. При 60 FPS это около 0,0167. Для движения на 90 единиц за секунду прибавляйте `90 * deltaTime` к позиции в одном обработчике. |
 | `time` | Секунды с момента запуска подсистемы скриптов клиента. Общий таймер продолжает идти, пока модуль выключен. |
 | `width` | Ширина интерфейса с учётом масштаба GUI. |
 | `height` | Высота интерфейса с учётом масштаба GUI. |
@@ -43,6 +44,7 @@
 | Раздел | Команды |
 | --- | --- |
 | [HUD](./hud.md) | [`rect`](./hud.md#rect)  [`border`](./hud.md#border)  [`circle`](./hud.md#circle)  [`text`](./hud.md#text)  [`hudPart`, `measure`, `blurRect`, `glowBorder`](./hud.md#panels) |
+| [Фигуры 2D](./hud.md#shapes) | `line`, `ring`, `ellipse`, `elipse`, `arc`, `triangle` |
 | [Преобразования](./hud.md#transform) | `pushMatrix`, `popMatrix`, `identity`, `translate`, `scale`, `rotate`, `rotateAxis`, `quaternion`, `matrix` |
 | [Мир](./world.md) | [`line`](./world.md#line)  [`ring`](./world.md#ring) |
 | [Графика и шрифты](./assets.md) | [`gradient`](./assets.md#gradient)  [`conic`](./assets.md#conic)  [`image`](./assets.md#image)  [`svg`](./assets.md#svg)  [`fontText`](./assets.md#fontText) |
